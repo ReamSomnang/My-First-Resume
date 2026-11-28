@@ -1,0 +1,247 @@
+/* =========================================================
+   1. COLORS
+   Change a color here and it changes everywhere.
+   ========================================================= */
+:root {
+  --slate: #4f607f;   /* sidebar and right heading pills */
+  --navy: #0b2a7a;    /* dark blue text */
+  --card: #eef3ff;    /* light blue section boxes */
+  --text: #333;       /* normal text */
+}
+
+/* =========================================================
+   2. RESET
+   Remove default browser spacing.
+   border-box = padding stays INSIDE the width.
+   ========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  background: #d9d9d9;     /* grey area around the paper */
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   3. PAGE (A4 paper) + TWO COLUMNS
+   display: flex puts the sidebar and content side by side.
+   ========================================================= */
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 20px auto;       /* auto left and right = center */
+  background: #fff;
+  display: flex;
+  gap: 20px;               /* space between the two columns */
+  padding: 0 24px 24px 22px;
+
+  /* To move the sidebar to the RIGHT, remove the comment marks:
+  flex-direction: row-reverse;
+  */
+}
+
+/* =========================================================
+   4. SIDEBAR (left column)
+   ========================================================= */
+.sidebar {
+  position: relative;      /* the photo measures from here */
+  width: 33%;
+  margin-top: 130px;       /* empty space for the photo above */
+  background: var(--slate);
+  color: #fff;
+  border-radius: 22px;
+  padding: 100px 14px 24px;  /* top padding = room for the photo's lower half */
+  align-self: flex-start;    /* keep its own height, do not stretch */
+}
+
+/* Circle photo that sits on top of the sidebar */
+.photo {
+  position: absolute;
+  top: -95px;              /* negative = go UP, outside the sidebar */
+  left: 50%;
+  transform: translateX(-50%);  /* move back half its width = centered */
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;      /* 50% = circle */
+  border: 4px solid #fff;
+  overflow: hidden;        /* cut the image to the circle */
+  background: #2f5bd0;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  background-size : cover;
+  background-position : center;       /* fill the circle without stretching the face */
+}
+
+/* White pill titles: CONTACT, SKILLS, REFERENCES, LANGUAGE */
+.side-title {
+  background: #fff;
+  color: var(--navy);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-align: center;
+  padding: 3px 0;
+  border-radius: 20px;     /* big radius = pill shape */
+  margin: 22px 10px 10px;
+  font-size: 13px;
+}
+
+.side-title:first-of-type {
+  margin-top: 0;           /* no extra space above the first title */
+}
+
+.sidebar p,
+.sidebar li {
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.sidebar ul {
+  padding-left: 14px;      /* room for the bullet dots */
+}
+
+/* Contact rows: icon + text side by side */
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.contact-item .icon {
+  width: 16px;
+  flex-shrink: 0;          /* icon never gets squeezed */
+  text-align: center;
+}
+
+/* References */
+.ref {
+  font-size: 10.5px;
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.ref strong {
+  display: block;          /* name on its own line */
+  font-size: 12px;
+}
+
+/* =========================================================
+   5. CONTENT (right column)
+   flex: 1 = take all the space left after the sidebar.
+   ========================================================= */
+.content {
+  flex: 1;
+  padding-top: 40px;
+}
+
+.name {
+  margin-bottom: 18px;
+  padding-left: 10px;
+}
+
+.name .first {
+  font-size: 40px;
+  font-weight: 300;        /* thin */
+  color: var(--navy);
+  line-height: 1;
+  letter-spacing: 2px;
+}
+
+.name .last {
+  font-size: 44px;
+  font-weight: 800;        /* very bold */
+  color: var(--navy);
+  line-height: 1.05;
+  letter-spacing: 1px;
+}
+
+.name .role {
+  font-size: 19px;
+  letter-spacing: 1.5px;
+  margin-top: 4px;
+}
+
+/* =========================================================
+   6. SECTIONS (heading pill + light blue card)
+   ========================================================= */
+.section {
+  margin-bottom: 20px;
+}
+
+.section h2 {
+  display: inline-block;   /* pill is only as wide as its text */
+  background: var(--slate);
+  color: #fff;
+  font-size: 14px;
+  letter-spacing: 2px;
+  padding: 3px 24px;
+  border-radius: 0 20px 20px 0;  /* only RIGHT corners rounded */
+  margin-left: -6px;
+  position: relative;
+  z-index: 1;              /* keep the pill above the card */
+}
+
+.card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 18px 14px 12px;
+  margin-top: -10px;       /* pull the card up under the pill */
+  font-size: 11px;
+}
+
+.about {
+  text-align: justify;     /* straight left and right edges */
+}
+
+/* Title on the far left, date on the far right */
+.job-head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.job-head .date {
+  font-weight: 400;
+}
+
+.card ul {
+  padding-left: 16px;
+  margin: 4px 0 8px;
+}
+
+.card li {
+  margin-bottom: 4px;
+}
+
+.edu-title {
+  font-weight: 700;
+}
+
+/* =========================================================
+   7. PRINT (Ctrl+P, then Save as PDF)
+   ========================================================= */
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .page {
+    margin: 0;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;  /* keep background colors */
+    print-color-adjust: exact;
+  }
+}
